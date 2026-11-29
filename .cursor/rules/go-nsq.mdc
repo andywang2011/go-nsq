@@ -1,0 +1,15 @@
+---
+description: go-nsq 库修改约定（NSQ Producer/Consumer 封装）
+globs:
+  - "go-nsq/**/*"
+---
+
+# go-nsq
+
+事实源 [CLAUDE.md](../../CLAUDE.md)；通用规范 [docs/GO_LIBS.md](../../../docs/GO_LIBS.md)。
+
+- 包名 `nsq`；入口 `NewProducer(WithRetry)` / `NewConsumer(Topology)` / `NewClient`，均返回接口。
+- 生命周期：Start/Stop 归调用方进程（demo-script）；禁 init/New 自动 Start。
+- 约束：Config 注入、无 viper/env/Fatal/单例、TLS 优先、ctx 贯穿。
+- 连接复用与 consumer 并发（MaxInFlight）语义 = 行为契约，改动走 CHANGELOG + major + 提醒打 tag。
+- 测试用 nsqio mock；`cover.out` 勿提交。
