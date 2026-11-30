@@ -3,6 +3,7 @@ module github.com/andywang2011/go-nsq
 go 1.27.4
 
 require (
+	github.com/andywang2011/go-mq v0.1.0
 	github.com/nsqio/go-nsq v1.1.0
 	go.uber.org/goleak v1.3.0
 )

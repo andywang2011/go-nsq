@@ -14,6 +14,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-11-30
+
+
+### Added
+
+- `mqadapter` package: adapts `Producer`/`Consumer` to `go-mq` with `mq.Recover` on handlers.
+
+
 ## [0.3.0] - 2026-11-09
 
 ### Added
